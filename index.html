@@ -1,22 +1,40 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Alexwce - Desarrollador Front-end especializado en React, TypeScript y diseño de interfaces modernas. Creando experiencias web de alto rendimiento." />
-    <meta name="author" content="Alexwce" />
-    <meta name="theme-color" content="#8B5CF6" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Alexwce | Desarrollador Front-end</title>
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var saved = localStorage.getItem('ryukami-color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch (_) {}
+    </script>
+    <title>Alejandro Lazo — Ryukami Labs | Sistemas Rust, Web e IA</title>
+    <meta
+      name="description"
+      content="Portafolio oficial de Alejandro Lazo (alexwce), fundador de Ryukami Labs en Chupaca y Huancayo, Perú. Ingeniería de sistemas en Rust, Svelte 5, infraestructura Linux Zero-Trust y automatización WhatsApp con IA."
+    />
+    <meta property="og:title" content="Alejandro Lazo — Ryukami Labs" />
+    <meta
+      property="og:description"
+      content="Sistemas en Rust, arquitectura web moderna, infraestructura Linux Zero-Trust y automatización B2B con IA."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ryukamilabs.com/" />
+    <meta property="og:image" content="https://ryukamilabs.com/brand/ryukami-logo-dark.png" />
+    <link rel="icon" type="image/png" href="/brand/ryukami-logo-dark.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/index.tsx"></script>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

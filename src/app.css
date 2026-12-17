@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --bg-canvas: light-dark(#f8fafc, #070b14);
+  --bg-surface: light-dark(#ffffff, #0e1525);
+  --bg-elevated: light-dark(#f1f5f9, #131c31);
+  --border-hairline: light-dark(rgba(15, 23, 42, 0.12), rgba(148, 163, 184, 0.16));
+  --border-strong: light-dark(rgba(15, 23, 42, 0.24), rgba(148, 163, 184, 0.32));
+
+  --text-primary: light-dark(#0f172a, #f1f5f9);
+  --text-secondary: light-dark(#475569, #94a3b8);
+  --text-muted: light-dark(#64748b, #64748b);
+
+  --accent: light-dark(#0369a1, #22d3ee);
+  --accent-ink: light-dark(#ffffff, #04131c);
+  --accent-soft: light-dark(rgba(3, 105, 161, 0.09), rgba(34, 211, 238, 0.11));
+  --live-dot: light-dark(#059669, #10b981);
+
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    scrollbar-color: var(--border-strong) transparent;
+    scrollbar-width: thin;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Dual brand logos follow CSS color-scheme and user override synchronously */
+.logo-for-dark {
+  display: none;
+}
+.logo-for-light {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  .logo-for-dark {
+    display: block;
+  }
+  .logo-for-light {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .logo-for-dark {
+  display: block;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .logo-for-light {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .logo-for-dark {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .logo-for-light {
+  display: block;
+}
+
+dialog::backdrop {
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
+  }
+}
