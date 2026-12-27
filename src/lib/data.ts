@@ -47,6 +47,16 @@ export const INFRA_ROWS: InfraRow[] = [
   },
   { label: 'dental.ryukamilabs.com', target: 'Aura Dental Pro Demo', security: 'Public HTTPS' },
   {
+    label: 'nightlife.ryukamilabs.com',
+    target: 'NOCTIS Demo · Workers + D1',
+    security: 'Public HTTPS',
+  },
+  {
+    label: 'gastro.ryukamilabs.com',
+    target: 'Brasas del Valle · Astro 7',
+    security: 'Public HTTPS',
+  },
+  {
     label: 'n8n-pro / wa.ryukamilabs.com',
     target: 'n8n + Evolution + pgvector',
     security: 'Zero-Trust / API',
@@ -58,31 +68,87 @@ export const PROJECTS: ProjectItem[] = [
     id: 'ryukami-webos',
     featured: true,
     category: 'systems',
-    name: 'Ryukami WebOS v7.2',
+    name: 'Ryukami WebOS v8.12',
     year: '2026',
     status: { es: 'Producción privada', en: 'Private production' },
     summary: {
-      es: 'Escritorio operativo estilo macOS Tahoe escrito en Rust puro (Axum 0.8 + Tokio + portable-pty) y Svelte 5 para controlar servidor, archivos, PTY tmux y RAG local desde cualquier navegador.',
-      en: 'macOS Tahoe-inspired operational desktop in pure Rust (Axum 0.8 + Tokio + portable-pty) and Svelte 5 for terminal PTY control, sandboxed files and local RAG from any browser.',
+      es: 'Escritorio operativo estilo macOS Tahoe escrito en Rust puro (Axum 0.8 + Tokio + portable-pty) y Svelte 5 para controlar servidor, archivos, PTY tmux WebGL y RAG local desde cualquier navegador.',
+      en: 'macOS Tahoe-inspired operational desktop in pure Rust (Axum 0.8 + Tokio + portable-pty) and Svelte 5 for WebGL PTY terminal control, sandboxed files and local RAG from any browser.',
     },
     metric: {
-      es: '~9 MiB RAM RSS · Auditoría ohmyrust 100/100',
-      en: '~9 MiB RSS memory · 100/100 ohmyrust audit',
+      es: '~8.6 MiB RAM RSS · E2E CDP CI + Brotli + OSC 52',
+      en: '~8.6 MiB RSS memory · E2E CDP CI + Brotli + OSC 52',
     },
-    stack: ['Rust', 'Axum 0.8', 'SQLite FTS5', 'Svelte 5', 'Tailwind 4', 'xterm.js'],
+    stack: ['Rust', 'Axum 0.8', 'SQLite FTS5', 'Svelte 5', 'Tailwind 4', 'xterm.js WebGL'],
     details: {
       es: [
-        'Migración completa de Python/FastAPI a binario Rust estático con pruebas de paridad 16/16.',
-        'Terminal PTY interactiva vía WebSocket, telemetría en vivo y sandbox estricto contra Path Traversal.',
-        'Protegido en la nube mediante Cloudflare Access (solo correo autorizado) y guardia anti-apagado remoto.',
+        'Motor PTY con coalescing adaptativo, flow control, addon WebGL y sincronización de portapapeles OSC 52.',
+        'Hardening OWASP 2026: PBKDF2-HMAC-SHA256 en tiempo constante, rate-limit atómico por IP y escrituras atómicas con mutex.',
+        'Protegido en la nube mediante Cloudflare Access y validado en GitHub Actions con tests Rust + Chrome CDP E2E.',
       ],
       en: [
-        'Full migration from Python/FastAPI to a static Rust binary backed by 16/16 parity integration tests.',
-        'Interactive WebSocket PTY terminal, live host telemetry and strict path-traversal sandbox.',
-        'Protected behind Cloudflare Access Zero-Trust with cloud poweroff guard enabled.',
+        'PTY engine with adaptive output coalescing, flow control, WebGL addon and write-only OSC 52 clipboard sync.',
+        'OWASP 2026 hardening: constant-time PBKDF2-HMAC-SHA256, atomic per-IP rate limiting and mutex-guarded atomic writes.',
+        'Protected behind Cloudflare Access and verified in CI with Rust tests plus Chrome CDP E2E smoke checks.',
       ],
     },
     repoUrl: 'https://github.com/Alecwce/ryukami-webos',
+  },
+  {
+    id: 'noctis-nightlife',
+    featured: true,
+    category: 'demos',
+    name: 'NOCTIS Resto Bar & Club',
+    year: '2026',
+    status: { es: 'Demo pública en vivo', en: 'Live public demo' },
+    summary: {
+      es: 'Plataforma white-label para bares y discotecas con mapa interactivo de 29 mesas, reservas anti-overbooking con pase QR, carta digital (143 ítems), cabina DJ en vivo y KDS cocina/barra sobre Cloudflare D1.',
+      en: 'White-label nightlife platform with 29-table interactive floor plan, anti-overbooking QR pass reservations, 143-item digital menu, live DJ booth and kitchen/bar KDS on Cloudflare D1.',
+    },
+    metric: {
+      es: 'En vivo en https://nightlife.ryukamilabs.com · S/ 0 Edge',
+      en: 'Live at https://nightlife.ryukamilabs.com · $0 Edge',
+    },
+    stack: ['React 19', 'Hono', 'Cloudflare D1', 'Motion', 'Tailwind 4'],
+    details: {
+      es: [
+        'Presets de tema clonables en una línea (noctis-gold, cyber-neon, emerald-lounge) y animaciones GPU 60 FPS.',
+        'Modo Mesa inteligente (/m/M01): llamar al mozo, pedir la cuenta, pedir canción al DJ con votos y ruleta de promos.',
+      ],
+      en: [
+        'One-line clonable theme presets (noctis-gold, cyber-neon, emerald-lounge) with 60 FPS GPU-composited motion.',
+        'Smart table mode (/m/M01): call waiter, split bill, live DJ song queue with voting and promo wheel.',
+      ],
+    },
+    liveUrl: 'https://nightlife.ryukamilabs.com/',
+  },
+  {
+    id: 'brasas-del-valle-gastro',
+    featured: true,
+    category: 'demos',
+    name: 'Brasas del Valle · Ryukami Gastro',
+    year: '2026',
+    status: { es: 'Demo pública en vivo', en: 'Live public demo' },
+    summary: {
+      es: 'Plantilla comercial ultra rápida para pollerías y restaurantes con carta QR móvil, combos visuales, carrito con sugerencias de cremas/bebidas y checkout directo por WhatsApp y Yape sin comisiones.',
+      en: 'Blazing-fast commercial template for restaurants and rotisseries featuring mobile QR menu, visual combos, upsell cart drawer and zero-commission WhatsApp/Yape checkout.',
+    },
+    metric: {
+      es: 'En vivo en https://gastro.ryukamilabs.com · 0% comisiones',
+      en: 'Live at https://gastro.ryukamilabs.com · 0% fees',
+    },
+    stack: ['Astro 7.5', 'GSAP', 'Tailwind 4', 'Cloudflare Pages', 'Vitest'],
+    details: {
+      es: [
+        'Configuración white-label centralizada en venue.config.ts con horario real America/Lima y página legal ARCO.',
+        'Animaciones híbridas GSAP (0 KB en móvil) y entrega instantánea de imágenes optimizadas en el Edge.',
+      ],
+      en: [
+        'Centralized white-label config in venue.config.ts with live America/Lima schedule and ARCO privacy page.',
+        'Hybrid GSAP animations (0 KB on mobile) and instant edge-delivered responsive imagery.',
+      ],
+    },
+    liveUrl: 'https://gastro.ryukamilabs.com/',
   },
   {
     id: 'aura-dental-pro',
@@ -168,28 +234,29 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'ryukami-tahoe-launcher',
     category: 'mobile',
-    name: 'Ryukami Tahoe Launcher',
+    name: 'Ryukami Tahoe Launcher v2.1',
     year: '2026',
-    status: { es: 'Desarrollo activo', en: 'Active development' },
+    status: { es: 'Release v2.1.0', en: 'Release v2.1.0' },
     summary: {
-      es: 'Launcher nativo Android (CATEGORY_HOME) en Kotlin y Jetpack Compose con arquitectura Clean/MVI, estética Liquid Glass y compilación CLI optimizada para equipos de recursos ajustados.',
-      en: 'Native Android home launcher (CATEGORY_HOME) written in Kotlin and Jetpack Compose with Clean/MVI architecture and CLI-first builds.',
+      es: 'Launcher nativo Android (CATEGORY_HOME) en Kotlin 2.4, Jetpack Compose, Haze 2.1 y núcleo Rust ARM64 JNI con integración directa a Ryukami WebOS (LAN/VPS Pro) y captura rápida vía Share Sheet.',
+      en: 'Native Android home launcher (CATEGORY_HOME) built with Kotlin 2.4, Jetpack Compose, Haze 2.1 and a Rust ARM64 JNI core with live Ryukami WebOS integration and Share Sheet quick capture.',
     },
     metric: {
-      es: 'Kotlin + Jetpack Compose · Clean Architecture / MVI',
-      en: 'Kotlin + Jetpack Compose · Clean Architecture / MVI',
+      es: 'APK Release ~5.7 MB · 135 tests JVM + Rust en verde',
+      en: '~5.7 MB Release APK · 135 green JVM + Rust tests',
     },
-    stack: ['Kotlin', 'Jetpack Compose', 'Clean/MVI', 'Android SDK'],
+    stack: ['Kotlin 2.4', 'Jetpack Compose', 'Haze 2.1', 'Rust JNI', 'Clean/MVI'],
     details: {
       es: [
-        'Sin dependencia de Android Studio para compilar y validar vía ADB inalámbrico.',
-        'Interfaz fluida enfocada en claridad tipográfica, accesos rápidos y bajo consumo de memoria.',
+        'Telemetría real de WebOS /api/health (versión, RAM, latencia) con ruta inteligente LAN → VPS Pro vía Chrome Custom Tabs.',
+        'Compilación CLI R8 en 3 etapas sin Android Studio, íconos monocromo Android 14 y bloqueo biométrico.',
       ],
       en: [
-        'Compiled cleanly via headless CLI Gradle workflow and deployed wirelessly via ADB.',
-        'Focused on responsive gestures, clear hierarchy and minimal background memory overhead.',
+        'Live WebOS /api/health telemetry (version, RAM, RTT) with smart LAN → VPS Pro launching via Chrome Custom Tabs.',
+        '3-stage CLI R8 release pipeline without Android Studio, Android 14 monochrome icons and biometric app lock.',
       ],
     },
+    repoUrl: 'https://github.com/Alecwce/ryukami-tahoe-launcher',
   },
   {
     id: 'ryukami-vertical-suites',
