@@ -158,8 +158,8 @@ const copy = {
     'Indicative estimate subject to a full review — never an automatic contract.',
   ),
   greeting: l(
-    'Hola Alejandro, me gustaría cotizar un proyecto.',
-    'Hi Alejandro, I would like a project quote.',
+    'Hola Alex II, me gustaría cotizar un proyecto.',
+    'Hi Alex II, I would like a project quote.',
   ),
   note: l('Notas', 'Notes'),
   subject: l('Consulta de proyecto', 'Project inquiry'),

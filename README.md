@@ -1,6 +1,6 @@
 # Ryukami Labs — Portafolio Oficial (`https://ryukamilabs.com/`)
 
-Sitio oficial y estudio técnico de **Alejandro Lazo (`alexwce`)**, Chupaca / Huancayo, Perú.
+Sitio oficial y estudio técnico de **Alex II Lazo (`alexwce`)**, Chupaca / Huancayo, Perú.
 
 ## Stack
 

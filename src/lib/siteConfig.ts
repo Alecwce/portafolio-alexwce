@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   /** 'demos' while finishing demos; flip to 'quote' when opening commercial booking */
   mode: 'demos' as SiteMode,
   brand: 'Ryukami Labs',
-  founder: 'Alejandro Lazo',
+  founder: 'Alex II Lazo',
   handle: 'alexwce',
   domain: 'ryukamilabs.com',
   location: { es: 'Chupaca y Huancayo, Junín, Perú', en: 'Chupaca & Huancayo, Junín, Peru' },
