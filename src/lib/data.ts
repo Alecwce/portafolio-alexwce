@@ -96,7 +96,7 @@ export const academy = {
   course: 'Mise Curso (Ryukami Academy)',
   url: 'https://mise-curso.pages.dev/',
   next: 'Blood desde Cero ES',
-  bloodUrl: 'https://ryukami-blood-es.pages.dev/',
+  bloodUrl: 'https://blood.ryukamilabs.com/',
   bloodRepo: 'https://github.com/Alecwce/ryukami-blood-es',
 };
 export const slides = [
@@ -304,7 +304,7 @@ export const projects: Project[] = [
   {
     name: 'Blood desde Cero ES',
     status: 'open',
-    liveUrl: 'https://ryukami-blood-es.pages.dev/',
+    liveUrl: 'https://blood.ryukamilabs.com/',
     repoUrl: repo('ryukami-blood-es'),
     summary: l(
       '15 clases en español + Playground WebAssembly real (75 KB) de Blood 0.0.25.',
@@ -385,7 +385,7 @@ export const domains = [
   site.statusUrl,
 ]
   .map<{ name: string; href: string | null }>((href) => ({ name: new URL(href).hostname, href }))
-  .concat([{ name: `blood.${site.domain}`, href: 'https://ryukami-blood-es.pages.dev/' }])
+  .concat([{ name: `blood.${site.domain}`, href: 'https://blood.ryukamilabs.com/' }])
   .concat(
     ['desk', 'labs', 'ui', 'learn', 'docs', 'chopux'].map((prefix) => ({
       name: `${prefix}.${site.domain}`,
