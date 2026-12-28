@@ -1,4 +1,4 @@
-export type ColorSchemePref = 'light dark' | 'dark' | 'light';
+export type ColorSchemePref = 'dark' | 'light';
 
 const STORAGE_KEY = 'ryukami-color-scheme';
 
@@ -10,7 +10,7 @@ function readInitialScheme(): ColorSchemePref {
   } catch {
     // Storage access can be blocked in strict privacy contexts.
   }
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  return 'dark';
 }
 
 function applySchemeMeta(scheme: ColorSchemePref): void {

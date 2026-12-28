@@ -37,112 +37,147 @@ class I18nState {
 
 export const i18n = new I18nState();
 
-const ES = {
-  'nav.skip': 'Saltar al contenido principal',
-  'nav.projects': 'Proyectos',
-  'nav.architecture': 'Arquitectura',
-  'nav.services': 'Servicios',
-  'nav.contact': 'Contacto',
-  'nav.themeDark': 'Activar modo oscuro',
-  'nav.themeLight': 'Activar modo claro',
-  'nav.langSwitch': 'Switch to English',
+export type Localized = Record<Lang, string>;
+export const l = (es: string, en = es): Localized => ({ es, en });
+export const tr = (value: Localized): string => value[i18n.lang];
 
-  'hero.title': 'Sistemas rápidos en Rust, interfaces Svelte 5 e infraestructura Linux sin ruido.',
-  'hero.lead':
-    'Soy Alejandro Lazo (alexwce), ingeniero de sistemas en Chupaca y Huancayo, Perú, y fundador de Ryukami Labs. Diseño software de bajo consumo, arquitectura web moderna y flujos automatizados de WhatsApp que corren en servidores propios con seguridad Zero-Trust.',
-  'hero.ctaDemo': 'Ver demo Aura Dental en vivo',
-  'hero.ctaProjects': 'Explorar proyectos',
-  'hero.ctaGithub': 'GitHub @Alecwce',
-  'hero.ledgerTitle': 'Infraestructura en producción · VPS Pro 8 GB',
-  'hero.ledgerStatus': 'TLS Full (Strict) · Cloudflare Access',
-  'hero.ledgerLink': 'Monitor Uptime Kuma 24/7',
-
-  'projects.heading': 'Proyectos y sistemas seleccionados',
-  'projects.subtitle':
-    'Sistemas reales auditados, demos en producción y suites comerciales preparadas para negocios locales y LATAM.',
-  'projects.filterAll': 'Todos',
-  'projects.filterSystems': 'Sistemas & IA',
-  'projects.filterDemos': 'Demos & Negocios',
-  'projects.filterMobile': 'Mobile & Suites',
-  'projects.inspect': 'Ficha técnica',
-  'projects.liveDemo': 'Demo en vivo',
-  'projects.repo': 'Código',
-  'projects.dialogStack': 'Arquitectura y decisiones clave',
-  'projects.dialogClose': 'Cerrar ficha técnica',
-
-  'arch.heading': 'Disciplina técnica e ingeniería',
-  'arch.subtitle':
-    'Preferencia explícita por binarios nativos, tipado estricto, cero dependencias pesadas y despliegue reproducible.',
-
-  'services.heading': 'Cómo puedo ayudar a tu empresa o equipo',
-  'services.subtitle':
-    'Soluciones directas desde Huancayo y Chupaca para clínicas, comercios, restaurantes y equipos técnicos.',
-
-  'contact.heading': 'Contacto directo',
-  'contact.body':
-    '¿Necesitas una web rápida, automatización por WhatsApp o arquitectura Linux/Cloudflare? Escríbeme directo o revisa mis repositorios.',
-  'contact.copyEmail': 'Copiar correo',
-  'contact.copied': 'Correo copiado',
-  'contact.openGithub': 'Ver GitHub',
-  'contact.openStatus': 'Ver estado 24/7',
-
-  'footer.copy': 'Alejandro Lazo · Ryukami Labs · Chupaca / Huancayo, Perú.',
-} as const;
-
-export type DictKey = keyof typeof ES;
-
-const EN: Record<DictKey, string> = {
-  'nav.skip': 'Skip to main content',
-  'nav.projects': 'Projects',
-  'nav.architecture': 'Architecture',
-  'nav.services': 'Services',
-  'nav.contact': 'Contact',
-  'nav.themeDark': 'Switch to dark mode',
-  'nav.themeLight': 'Switch to light mode',
-  'nav.langSwitch': 'Cambiar a Español',
-
-  'hero.title': 'Lean Rust systems, Svelte 5 interfaces and Linux infrastructure without bloat.',
-  'hero.lead':
-    'I am Alejandro Lazo (alexwce), systems engineer in Chupaca & Huancayo, Peru, and founder of Ryukami Labs. I build low-footprint software, modern web platforms and WhatsApp automation workflows running on self-hosted Linux servers with Zero-Trust security.',
-  'hero.ctaDemo': 'Open live Aura Dental demo',
-  'hero.ctaProjects': 'Explore projects',
-  'hero.ctaGithub': 'GitHub @Alecwce',
-  'hero.ledgerTitle': 'Live production infrastructure · VPS Pro 8 GB',
-  'hero.ledgerStatus': 'TLS Full (Strict) · Cloudflare Access',
-  'hero.ledgerLink': '24/7 Uptime Kuma monitor',
-
-  'projects.heading': 'Selected systems & production work',
-  'projects.subtitle':
-    'Audited native binaries, live commercial demos and vertical suites engineered for businesses in Peru and LATAM.',
-  'projects.filterAll': 'All',
-  'projects.filterSystems': 'Systems & AI',
-  'projects.filterDemos': 'Demos & Business',
-  'projects.filterMobile': 'Mobile & Suites',
-  'projects.inspect': 'Tech brief',
-  'projects.liveDemo': 'Live demo',
-  'projects.repo': 'Repository',
-  'projects.dialogStack': 'Architecture & key decisions',
-  'projects.dialogClose': 'Close tech brief',
-
-  'arch.heading': 'Engineering discipline',
-  'arch.subtitle':
-    'Built around native binaries, strict static types, lean client bundles and reproducible Linux deployments.',
-
-  'services.heading': 'What we build for teams and local businesses',
-  'services.subtitle':
-    'Practical engineering from Huancayo & Chupaca for clinics, retail, hospitality and software teams.',
-
-  'contact.heading': 'Direct contact',
-  'contact.body':
-    'Need a fast web presence, WhatsApp automation or self-hosted Linux/Cloudflare infrastructure? Reach out directly or inspect the source.',
-  'contact.copyEmail': 'Copy email',
-  'contact.copied': 'Email copied',
-  'contact.openGithub': 'Open GitHub',
-  'contact.openStatus': 'View 24/7 status',
-
-  'footer.copy': 'Alejandro Lazo · Ryukami Labs · Chupaca / Huancayo, Peru.',
+const copy = {
+  skip: l('Saltar al contenido', 'Skip to content'),
+  nav: l('Navegación principal', 'Main navigation'),
+  menu: l('Abrir menú', 'Open menu'),
+  close: l('Cerrar', 'Close'),
+  dark: l('Activar modo oscuro', 'Switch to dark mode'),
+  light: l('Activar modo claro', 'Switch to light mode'),
+  solutions: l('Soluciones', 'Solutions'),
+  demos: l('Demos'),
+  lab: l('Laboratorio', 'Lab'),
+  roadmap: l('Roadmap'),
+  quote: l('Cotizador', 'Get a quote'),
+  about: l('Ingeniería', 'Engineering'),
+  contact: l('Contacto', 'Contact'),
+  demoTitle: l(
+    'Una web para\nrecibir pedidos.\nUna agenda para\norganizar citas.',
+    'A website to\ntake orders.\nA calendar to\nmanage bookings.',
+  ),
+  quoteTitle: l('Software que hace crecer tu negocio.', 'Software that grows your business.'),
+  lead: l(
+    'Desde Chupaca y Huancayo, Perú, desarrollo productos digitales para negocios y herramientas para desarrolladores.',
+    'Based in Chupaca and Huancayo, Peru, I build digital products for businesses and tools for developers.',
+  ),
+  explore: l('Explorar demos', 'Explore demos'),
+  request: l('Cotizar mi proyecto', 'Get a project quote'),
+  seeLab: l('Ver el laboratorio', 'Explore the lab'),
+  status: l('Estado de servicios', 'Service status'),
+  showcase: l('Vistas interactivas', 'Interactive previews'),
+  openDemo: l('Abrir demo', 'Open demo'),
+  openSite: l('Visitar sitio', 'Visit site'),
+  qr: l('Carta QR', 'QR menu'),
+  table: l('Mesa', 'Table'),
+  add: l('Agregar', 'Add'),
+  remove: l('Quitar', 'Remove'),
+  order: l('Pedir por WhatsApp', 'Order via WhatsApp'),
+  draft: l('Borrador de WhatsApp', 'WhatsApp draft'),
+  orderIntro: l('Hola, quisiera pedir', 'Hi, I would like to order'),
+  empty: l('Agrega un producto para preparar tu pedido.', 'Add an item to prepare your order.'),
+  preview: l(
+    'Simulación local. No se envía ningún pedido.',
+    'Local preview. No order will be sent.',
+  ),
+  floor: l('Reservas de mesas', 'Table reservations'),
+  free: l('Libre', 'Available'),
+  reserved: l('Reservada', 'Reserved'),
+  taken: l('Ocupada', 'Occupied'),
+  booking: l('Agenda de citas', 'Appointment calendar'),
+  duration: l('Duración', 'Duration'),
+  slot: l('Inicio de la cita', 'Start time'),
+  conflict: l(
+    'Se cruza con otra cita. Elige otro horario.',
+    'Overlapping appointment. Choose another time.',
+  ),
+  busy: l('Ocupado', 'Booked'),
+  available: l('Horario disponible', 'Slot available'),
+  privatePreview: l('Sistema privado · Demo pronto', 'Private system · Demo soon'),
+  inbox: l('Bandeja', 'Inbox'),
+  follow: l('Seguimientos', 'Follow-ups'),
+  templates: l('Plantillas', 'Templates'),
+  solutionsTitle: l('Soluciones para tu negocio', 'Solutions for your business'),
+  ready: l('Listas para implementar', 'Ready to implement'),
+  readyText: l(
+    'Cada solución parte de una demo o de un sistema que ya funciona. La adapto a tu forma de trabajar.',
+    'Each solution starts with a demo or a working system. I adapt it to the way you work.',
+  ),
+  want: l('Quiero algo así', 'I want this'),
+  expansion: l('Expansión progresiva', 'Planned expansion'),
+  scope: l(
+    'Según el alcance del proyecto y la hoja de ruta.',
+    'Subject to project scope and the roadmap.',
+  ),
+  projects: l('Proyectos y laboratorio', 'Projects and lab'),
+  filter: l('Filtrar proyectos', 'Filter projects'),
+  all: l('Todos', 'All'),
+  live: l('Demos en vivo', 'Live demos'),
+  systems: l('Sistemas & Laboratorio', 'Systems & Lab'),
+  open: l('Open Source'),
+  demo: l('Demo en vivo', 'Live demo'),
+  client: l('Cliente · En producción', 'Client · In production'),
+  private: l('Privado · Demo pronto', 'Private · Demo soon'),
+  brief: l('Ficha técnica', 'Technical brief'),
+  source: l('Código', 'Source'),
+  season: l('Temporada', 'Season'),
+  ecosystem: l('Subdominios del ecosistema', 'Ecosystem subdomains'),
+  prep: l('En preparación', 'In preparation'),
+  discipline: l('Disciplina de ingeniería', 'Engineering disciplines'),
+  bio: l(
+    'Fundé Ryukami Labs y desarrollo sus productos. Trabajo con negocios locales para simplificar pedidos, reservas y atención. En el laboratorio construyo herramientas para quienes escriben software.',
+    'I founded Ryukami Labs and build its products. I work with local businesses to simplify orders, bookings and customer service. In the lab I build tools for people who write software.',
+  ),
+  builder: l('Cotiza tu proyecto', 'Plan your project'),
+  intro: l(
+    'Elige lo que necesitas y revisa el mensaje antes de enviarlo.',
+    'Select what you need and review the message before sending.',
+  ),
+  sector: l('Rubro', 'Sector'),
+  service: l('Servicio', 'Service'),
+  features: l('Funciones', 'Features'),
+  time: l('Plazo', 'Timeline'),
+  budget: l('Presupuesto', 'Budget'),
+  optional: l('opcional', 'optional'),
+  problem: l('¿Qué quieres resolver?', 'What do you want to solve?'),
+  placeholder: l(
+    'Por ejemplo, evitar que dos pacientes reserven la misma hora.',
+    'For example, prevent two patients from booking the same slot.',
+  ),
+  message: l('Tu mensaje', 'Your message'),
+  edit: l('Actualizar desde el formulario', 'Refresh from form'),
+  edited: l(
+    'Borrador editado. Actualízalo para aplicar los cambios del formulario.',
+    'Edited draft. Refresh to apply changes from the form.',
+  ),
+  estimate: l(
+    'Estimación orientativa sujeta a evaluación real — nunca contrato automático.',
+    'Indicative estimate subject to a full review — never an automatic contract.',
+  ),
+  greeting: l(
+    'Hola Alejandro, me gustaría cotizar un proyecto.',
+    'Hi Alejandro, I would like a project quote.',
+  ),
+  note: l('Notas', 'Notes'),
+  subject: l('Consulta de proyecto', 'Project inquiry'),
+  copy: l('Copiar mensaje', 'Copy message'),
+  mail: l('Enviar por correo', 'Send by email'),
+  wa: l('Preparar para WhatsApp', 'Prepare for WhatsApp'),
+  copyEmail: l('Copiar correo', 'Copy email address'),
+  copied: l('Mensaje copiado.', 'Message copied.'),
+  emailCopied: l('Correo copiado.', 'Email address copied.'),
+  paste: l(
+    'Mensaje copiado y listo para pegar en WhatsApp.',
+    'Message copied and ready to paste into WhatsApp.',
+  ),
+  failed: l(
+    'No se pudo copiar. Selecciona el texto y cópialo manualmente.',
+    'Copy failed. Select the text and copy it manually.',
+  ),
+  back: l('Volver arriba', 'Back to top'),
 };
-
-export function t(key: DictKey): string {
-  return i18n.lang === 'en' ? EN[key] : ES[key];
-}
+export type CopyKey = keyof typeof copy;
+export const t = (key: CopyKey): string => tr(copy[key]);

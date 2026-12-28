@@ -1,123 +1,128 @@
 <script lang="ts">
-import { Languages, Menu, Moon, Sun, X } from 'lucide-svelte';
+import { ArrowUpRight, Menu, Moon, Sun } from '@lucide/svelte';
+import { navigation } from '../lib/data';
 import { i18n, t } from '../lib/i18n.svelte';
+import { SITE_CONFIG } from '../lib/siteConfig';
 import { themeState } from '../lib/theme.svelte';
+import Brand from './Brand.svelte';
+import Modal from './Modal.svelte';
 
-let mobileMenuOpen = $state(false);
-
-function closeMobile(): void {
-  mobileMenuOpen = false;
-}
+let drawer: Modal;
+let themeLabel = $derived(t(themeState.isDark ? 'light' : 'dark'));
 </script>
 
-<a
-  href="#contenido"
-  class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-[var(--accent)] focus:text-[var(--accent-ink)] focus:text-sm focus:font-semibold"
->
-  {t('nav.skip')}
-</a>
-
-<header class="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/90 backdrop-blur-md">
-  <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
-    <a href="#top" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
-      <img
-        src="/brand/ryukami-logo-dark.webp"
-        alt="Ryukami Labs"
-        width="36"
-        height="36"
-        class="logo-for-dark w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
-      />
-      <img
-        src="/brand/ryukami-logo-light.webp"
-        alt="Ryukami Labs"
-        width="36"
-        height="36"
-        class="logo-for-light w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
-      />
-      <div class="leading-tight min-w-0">
-        <span class="block text-sm font-bold tracking-tight text-[var(--text-primary)] truncate">
-          Ryukami Labs
-        </span>
-        <span class="hidden sm:block text-xs font-mono text-[var(--text-secondary)] truncate">
-          alexwce · ryukamilabs.com
-        </span>
-      </div>
+{#snippet links()}
+  {#each navigation as [anchor, key]}
+    <a href={'#' + anchor} onclick={() => drawer.close()}>
+      {t(key)}{#if key === 'quote'}<ArrowUpRight size={15} />{/if}
     </a>
-
-    <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-7 text-sm">
-      <a href="#proyectos" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
-        {t('nav.projects')}
-      </a>
-      <a href="#arquitectura" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
-        {t('nav.architecture')}
-      </a>
-      <a href="#servicios" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
-        {t('nav.services')}
-      </a>
-      <a href="#contacto" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
-        {t('nav.contact')}
-      </a>
-    </nav>
-
-    <div class="flex items-center gap-2">
+  {/each}
+{/snippet}
+<header class="sticky top-0 z-40 backdrop-blur-xl">
+  <div class="wrap flex items-center justify-between">
+    <Brand />
+    <nav aria-label={t('nav')} class="desktop flex items-center">{@render links()}</nav>
+    <div class="flex items-center gap-1 sm:gap-3">
       <button
         type="button"
+        class="language mono"
         onclick={() => i18n.toggle()}
-        aria-label={t('nav.langSwitch')}
-        title={t('nav.langSwitch')}
-        class="inline-flex items-center gap-1.5 px-2.5 h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] text-xs font-mono font-medium text-[var(--text-primary)] transition-colors"
+        aria-label={i18n.lang === 'es'
+          ? 'ES / EN · Switch to English'
+          : 'ES / EN · Cambiar a español'}
       >
-        <Languages size={14} class="text-[var(--accent)]" />
-        <span>{i18n.lang === 'es' ? 'ES' : 'EN'}</span>
+        <span class={{ current: i18n.lang === 'es' }}>ES</span><span aria-hidden="true">
+          /
+        </span><span class={{ current: i18n.lang === 'en' }}>EN</span>
       </button>
-
+      <span class="divider"></span>
       <button
         type="button"
+        class="icon-btn"
         onclick={() => themeState.toggle()}
-        aria-label={themeState.isDark ? t('nav.themeLight') : t('nav.themeDark')}
-        title={themeState.isDark ? t('nav.themeLight') : t('nav.themeDark')}
-        class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] text-[var(--text-primary)] transition-colors"
+        aria-label={themeLabel}
+        title={themeLabel}
       >
-        {#if themeState.isDark}
-          <Sun size={15} />
-        {:else}
-          <Moon size={15} />
-        {/if}
+        {#if themeState.isDark}<Sun size={20} />{:else}<Moon size={19} />{/if}
       </button>
-
       <button
         type="button"
-        class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
-        aria-label="Menú"
-        aria-expanded={mobileMenuOpen}
-        onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
+        class="icon-btn mobile"
+        onclick={() => drawer.open()}
+        aria-label={t('menu')}
+        aria-haspopup="dialog"
       >
-        {#if mobileMenuOpen}
-          <X size={16} />
-        {:else}
-          <Menu size={16} />
-        {/if}
+        <Menu size={22} />
       </button>
     </div>
   </div>
-
-  {#if mobileMenuOpen}
-    <nav
-      aria-label="Navegación móvil"
-      class="md:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 flex flex-col gap-2 text-sm"
-    >
-      <a href="#proyectos" onclick={closeMobile} class="py-1.5 text-[var(--text-primary)]">
-        {t('nav.projects')}
-      </a>
-      <a href="#arquitectura" onclick={closeMobile} class="py-1.5 text-[var(--text-primary)]">
-        {t('nav.architecture')}
-      </a>
-      <a href="#servicios" onclick={closeMobile} class="py-1.5 text-[var(--text-primary)]">
-        {t('nav.services')}
-      </a>
-      <a href="#contacto" onclick={closeMobile} class="py-1.5 text-[var(--text-primary)]">
-        {t('nav.contact')}
-      </a>
-    </nav>
-  {/if}
 </header>
+<Modal bind:this={drawer} label={SITE_CONFIG.brand} drawer>
+  <nav aria-label={t('nav')}>{@render links()}</nav>
+</Modal>
+
+<style>
+  header {
+    background: color-mix(in srgb, var(--canvas) 84%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .wrap {
+    height: 76px;
+  }
+  .desktop {
+    gap: clamp(20px, 2.5vw, 42px);
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--sub);
+    font-size: 0.96rem;
+    font-weight: 500;
+    padding: 12px 0;
+  }
+  nav a:hover,
+  .current {
+    color: var(--accent);
+  }
+  .language {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.83rem;
+    color: var(--muted);
+    min-height: 40px;
+  }
+  .divider {
+    height: 18px;
+    width: 1px;
+    background: var(--edge);
+    margin-left: 6px;
+  }
+  .mobile {
+    display: none;
+  }
+  @media (max-width: 960px) {
+    .desktop {
+      display: none;
+    }
+    .mobile {
+      display: flex;
+    }
+    .wrap {
+      height: 66px;
+    }
+  }
+  @media (max-width: 480px) {
+    .language {
+      gap: 3px;
+      font-size: 0.76rem;
+    }
+    .divider {
+      display: none;
+    }
+    .icon-btn {
+      width: 31px;
+    }
+  }
+</style>

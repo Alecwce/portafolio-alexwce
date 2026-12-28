@@ -1,394 +1,410 @@
-export type ProjectCategory = 'systems' | 'demos' | 'mobile';
+import {
+  FlaskConical,
+  Headset,
+  Martini,
+  MessagesSquare,
+  ShieldCheck,
+  Stethoscope,
+  Utensils,
+} from '@lucide/svelte';
+import { type Localized, l } from './i18n.svelte';
+import { SITE_CONFIG as site } from './siteConfig';
 
-export interface ProjectItem {
-  id: string;
-  featured?: boolean;
-  category: ProjectCategory;
+export const navigation = [
+  ['soluciones', 'solutions'],
+  ['proyectos', 'demos'],
+  ['laboratorio', 'lab'],
+  ['roadmap', 'roadmap'],
+  ['cotizador', 'quote'],
+] as const;
+
+export const services = [
+  {
+    id: 'gastro',
+    icon: Utensils,
+    sector: 'restaurant',
+    title: l('Restaurantes & Pollerías', 'Restaurants & rotisseries'),
+    body: l(
+      'Gastro conecta tu carta QR con pedidos por WhatsApp y pagos por Yape.',
+      'Gastro connects QR menus with WhatsApp orders and Yape payments.',
+    ),
+  },
+  {
+    id: 'nightlife',
+    icon: Martini,
+    sector: 'bar',
+    title: l('Bares & Clubes', 'Bars & clubs'),
+    body: l(
+      'Con Nightlife, tu equipo gestiona las reservas y ve qué mesas quedan libres.',
+      'Nightlife lets your team manage bookings and see which tables are free.',
+    ),
+  },
+  {
+    id: 'dental',
+    icon: Stethoscope,
+    sector: 'clinic',
+    title: l('Consultorios & Clínicas', 'Practices & clinics'),
+    body: l(
+      'Dental organiza las citas según la duración de cada tratamiento.',
+      'Dental schedules appointments around the length of each treatment.',
+    ),
+  },
+  {
+    id: 'desk',
+    icon: Headset,
+    sector: 'tech',
+    title: l('Mesa de Ayuda TI', 'IT service desk'),
+    body: l(
+      'Ryukami Desk centraliza tickets, responsables y seguimiento con ITIL 4.',
+      'Ryukami Desk tracks tickets, ownership and progress with ITIL 4.',
+    ),
+  },
+  {
+    id: 'web',
+    icon: MessagesSquare,
+    sector: 'store',
+    title: l('Webs comerciales & automatización', 'Business websites & automation'),
+    body: l(
+      'Conecta tu catálogo con WhatsApp y automatiza el seguimiento con n8n.',
+      'Connect your catalog to WhatsApp and automate follow-ups with n8n.',
+    ),
+  },
+  {
+    id: 'infra',
+    icon: ShieldCheck,
+    sector: 'tech',
+    title: l('Infraestructura Self-Hosted & Zero-Trust', 'Self-hosted infrastructure & Zero Trust'),
+    body: l(
+      'Aloja tus aplicaciones con acceso privado, copias de seguridad y monitoreo.',
+      'Run your apps with private access, backups and monitoring.',
+    ),
+  },
+] as const;
+export type ServiceId = (typeof services)[number]['id'];
+export const expansion = [
+  l(
+    'Apps móviles & desktop · Kotlin, Flutter, Tauri',
+    'Mobile & desktop apps · Kotlin, Flutter, Tauri',
+  ),
+  l('CRM & ERP modular', 'CRM & modular ERP'),
+  l('Diseño UI & marketing por proyecto', 'UI design & project marketing'),
+  l('DevOps & seguridad defensiva', 'DevOps & defensive security'),
+];
+const url = (prefix: 'gastro' | 'nightlife' | 'dental') => `https://${prefix}.${site.domain}/`;
+const repo = (name: string) => `${site.githubUrl}/${name}`;
+export const academy = {
+  course: 'Mise Curso (Ryukami Academy)',
+  url: 'https://mise-curso.pages.dev/',
+  next: 'Blood desde Cero ES',
+};
+export const slides = [
+  { id: 'gastro', title: l('Gastro'), icon: Utensils, liveUrl: url('gastro') },
+  { id: 'nightlife', title: l('Nightlife'), icon: Martini, liveUrl: url('nightlife') },
+  { id: 'dental', title: l('Dental'), icon: Stethoscope, liveUrl: url('dental') },
+  { id: 'lab', title: l('Laboratorio', 'Lab'), icon: FlaskConical, liveUrl: null },
+] as const;
+export const dishes = [
+  { name: l('1/4 de pollo a la brasa', 'Quarter roast chicken'), price: 22, img: 'pollo' },
+  { name: l('Chicha morada · 1 L', 'Chicha morada · 1 L'), price: 10, img: 'chicha' },
+];
+export const tableStates = ['free', 'reserved', 'taken'] as const;
+export const tables = [
+  'free',
+  'reserved',
+  'free',
+  'taken',
+  'free',
+  'taken',
+  'reserved',
+  'free',
+] as const satisfies readonly (typeof tableStates)[number][];
+export const filters = ['all', 'live', 'systems', 'open'] as const;
+export type Filter = (typeof filters)[number];
+type Access =
+  | { status: 'demo' | 'client'; liveUrl: string; repoUrl?: string }
+  | { status: 'private'; liveUrl?: never; repoUrl?: never }
+  | { status: 'open'; repoUrl: string; liveUrl?: never };
+export type Project = Access & {
   name: string;
-  year: string;
-  status: { es: string; en: string };
-  summary: { es: string; en: string };
-  metric: { es: string; en: string };
+  summary: Localized;
   stack: string[];
-  details: { es: string[]; en: string[] };
-  liveUrl?: string;
-  repoUrl?: string;
-}
-
-export interface InfraRow {
-  label: string;
-  target: string;
-  security: string;
-}
-
-export interface DisciplineRow {
-  domain: { es: string; en: string };
-  tools: string;
-  standard: { es: string; en: string };
-}
-
-export interface ServiceOffering {
-  title: { es: string; en: string };
-  outcome: { es: string; en: string };
-  deliverables: { es: string[]; en: string[] };
-}
-
-export const INFRA_ROWS: InfraRow[] = [
-  { label: 'ryukamilabs.com', target: 'Caddy Static · VPS Pro', security: 'TLS Full (Strict)' },
+  brief: Localized;
+  featured?: boolean;
+};
+export const projects: Project[] = [
   {
-    label: 'webos.ryukamilabs.com',
-    target: 'Rust Kernel · ~9 MiB RSS',
-    security: 'Cloudflare Access',
-  },
-  {
-    label: 'vault.ryukamilabs.com',
-    target: 'Obsidian FTS5 · 350+ notas',
-    security: 'Cloudflare Access',
-  },
-  { label: 'dental.ryukamilabs.com', target: 'Aura Dental Pro Demo', security: 'Public HTTPS' },
-  {
-    label: 'nightlife.ryukamilabs.com',
-    target: 'NOCTIS Demo · Workers + D1',
-    security: 'Public HTTPS',
-  },
-  {
-    label: 'gastro.ryukamilabs.com',
-    target: 'Brasas del Valle · Astro 7',
-    security: 'Public HTTPS',
-  },
-  {
-    label: 'n8n-pro / wa.ryukamilabs.com',
-    target: 'n8n + Evolution + pgvector',
-    security: 'Zero-Trust / API',
-  },
-];
-
-export const PROJECTS: ProjectItem[] = [
-  {
-    id: 'ryukami-webos',
-    featured: true,
-    category: 'systems',
-    name: 'Ryukami WebOS v8.12',
-    year: '2026',
-    status: { es: 'Producción privada', en: 'Private production' },
-    summary: {
-      es: 'Escritorio operativo estilo macOS Tahoe escrito en Rust puro (Axum 0.8 + Tokio + portable-pty) y Svelte 5 para controlar servidor, archivos, PTY tmux WebGL y RAG local desde cualquier navegador.',
-      en: 'macOS Tahoe-inspired operational desktop in pure Rust (Axum 0.8 + Tokio + portable-pty) and Svelte 5 for WebGL PTY terminal control, sandboxed files and local RAG from any browser.',
-    },
-    metric: {
-      es: '~8.6 MiB RAM RSS · E2E CDP CI + Brotli + OSC 52',
-      en: '~8.6 MiB RSS memory · E2E CDP CI + Brotli + OSC 52',
-    },
-    stack: ['Rust', 'Axum 0.8', 'SQLite FTS5', 'Svelte 5', 'Tailwind 4', 'xterm.js WebGL'],
-    details: {
-      es: [
-        'Motor PTY con coalescing adaptativo, flow control, addon WebGL y sincronización de portapapeles OSC 52.',
-        'Hardening OWASP 2026: PBKDF2-HMAC-SHA256 en tiempo constante, rate-limit atómico por IP y escrituras atómicas con mutex.',
-        'Protegido en la nube mediante Cloudflare Access y validado en GitHub Actions con tests Rust + Chrome CDP E2E.',
-      ],
-      en: [
-        'PTY engine with adaptive output coalescing, flow control, WebGL addon and write-only OSC 52 clipboard sync.',
-        'OWASP 2026 hardening: constant-time PBKDF2-HMAC-SHA256, atomic per-IP rate limiting and mutex-guarded atomic writes.',
-        'Protected behind Cloudflare Access and verified in CI with Rust tests plus Chrome CDP E2E smoke checks.',
-      ],
-    },
-    repoUrl: 'https://github.com/Alecwce/ryukami-webos',
-  },
-  {
-    id: 'noctis-nightlife',
-    featured: true,
-    category: 'demos',
     name: 'NOCTIS Resto Bar & Club',
-    year: '2026',
-    status: { es: 'Demo pública en vivo', en: 'Live public demo' },
-    summary: {
-      es: 'Plataforma white-label para bares y discotecas con mapa interactivo de 29 mesas, reservas anti-overbooking con pase QR, carta digital (143 ítems), cabina DJ en vivo y KDS cocina/barra sobre Cloudflare D1.',
-      en: 'White-label nightlife platform with 29-table interactive floor plan, anti-overbooking QR pass reservations, 143-item digital menu, live DJ booth and kitchen/bar KDS on Cloudflare D1.',
-    },
-    metric: {
-      es: 'En vivo en https://nightlife.ryukamilabs.com · S/ 0 Edge',
-      en: 'Live at https://nightlife.ryukamilabs.com · $0 Edge',
-    },
-    stack: ['React 19', 'Hono', 'Cloudflare D1', 'Motion', 'Tailwind 4'],
-    details: {
-      es: [
-        'Presets de tema clonables en una línea (noctis-gold, cyber-neon, emerald-lounge) y animaciones GPU 60 FPS.',
-        'Modo Mesa inteligente (/m/M01): llamar al mozo, pedir la cuenta, pedir canción al DJ con votos y ruleta de promos.',
-      ],
-      en: [
-        'One-line clonable theme presets (noctis-gold, cyber-neon, emerald-lounge) with 60 FPS GPU-composited motion.',
-        'Smart table mode (/m/M01): call waiter, split bill, live DJ song queue with voting and promo wheel.',
-      ],
-    },
-    liveUrl: 'https://nightlife.ryukamilabs.com/',
+    featured: true,
+    status: 'demo',
+    liveUrl: url('nightlife'),
+    summary: l(
+      'Reservas con pase QR y un plano interactivo del salón.',
+      'QR pass reservations with an interactive floor plan.',
+    ),
+    stack: ['React 19', 'Hono', 'Cloudflare D1'],
+    brief: l(
+      'El plano distingue el estado de 29 mesas. Desde la mesa, el cliente puede consultar la carta, llamar al mozo y pedir la cuenta. Cocina y barra reciben las comandas por separado.',
+      'The floor plan tracks 29 tables. Guests can browse the menu, call a waiter and request the bill. Kitchen and bar receive separate orders.',
+    ),
   },
   {
-    id: 'brasas-del-valle-gastro',
+    name: 'Ryukami WebOS',
     featured: true,
-    category: 'demos',
+    status: 'private',
+    summary: l(
+      'Un escritorio web para trabajar con archivos, terminales y agentes de IA.',
+      'A web desktop for files, terminals and AI agents.',
+    ),
+    stack: ['Rust', 'Axum 0.8', 'Tokio', 'Svelte 5'],
+    brief: l(
+      'v8.16.0 combina un backend en Rust puro con Axum 0.8 y Tokio y una interfaz en Svelte 5. Agent Harness permite reconectar a sesiones interactivas persistentes de tmux y gestionar estados de bandeja, seguimientos, plantillas y worktrees de Git. Verificación local de ~11.9 MB RSS y 100 pruebas de Rust.',
+      'v8.16.0 pairs a pure Rust backend using Axum 0.8 and Tokio with a Svelte 5 interface. Agent Harness supports attaching to persistent interactive tmux sessions, inbox states, follow-ups, templates and Git worktrees. Local verification recorded ~11.9 MB RSS and 100 Rust tests.',
+    ),
+  },
+  {
     name: 'Brasas del Valle · Ryukami Gastro',
-    year: '2026',
-    status: { es: 'Demo pública en vivo', en: 'Live public demo' },
-    summary: {
-      es: 'Plantilla comercial ultra rápida para pollerías y restaurantes con carta QR móvil, combos visuales, carrito con sugerencias de cremas/bebidas y checkout directo por WhatsApp y Yape sin comisiones.',
-      en: 'Blazing-fast commercial template for restaurants and rotisseries featuring mobile QR menu, visual combos, upsell cart drawer and zero-commission WhatsApp/Yape checkout.',
-    },
-    metric: {
-      es: 'En vivo en https://gastro.ryukamilabs.com · 0% comisiones',
-      en: 'Live at https://gastro.ryukamilabs.com · 0% fees',
-    },
-    stack: ['Astro 7.5', 'GSAP', 'Tailwind 4', 'Cloudflare Pages', 'Vitest'],
-    details: {
-      es: [
-        'Configuración white-label centralizada en venue.config.ts con horario real America/Lima y página legal ARCO.',
-        'Animaciones híbridas GSAP (0 KB en móvil) y entrega instantánea de imágenes optimizadas en el Edge.',
-      ],
-      en: [
-        'Centralized white-label config in venue.config.ts with live America/Lima schedule and ARCO privacy page.',
-        'Hybrid GSAP animations (0 KB on mobile) and instant edge-delivered responsive imagery.',
-      ],
-    },
-    liveUrl: 'https://gastro.ryukamilabs.com/',
+    status: 'demo',
+    liveUrl: url('gastro'),
+    summary: l(
+      'Carta móvil y pedidos por WhatsApp para pollerías.',
+      'Mobile menu and WhatsApp orders for rotisseries.',
+    ),
+    stack: ['Astro 7.5', 'Tailwind 4', 'Vitest'],
+    brief: l(
+      'Los clientes escanean la carta QR, combinan platos, cremas y bebidas y revisan el pedido antes de enviarlo. Cada local configura su carta y horario de atención.',
+      'Guests scan the QR menu, combine dishes, sauces and drinks and review their order before sending it. Each venue can configure its menu and opening hours.',
+    ),
   },
   {
-    id: 'aura-dental-pro',
-    featured: true,
-    category: 'demos',
     name: 'Aura Dental Pro',
-    year: '2026',
-    status: { es: 'Demo pública en vivo', en: 'Live public demo' },
-    summary: {
-      es: 'Plataforma comercial para clínica odontológica con diseño editorial, reservación rápida de citas, simulador interactivo de presupuesto y preparación para seguimiento automático por WhatsApp.',
-      en: 'Commercial dental clinic platform featuring editorial design, fast appointment booking, interactive budget estimator and WhatsApp automation readiness.',
-    },
-    metric: {
-      es: 'Desplegada en https://dental.ryukamilabs.com/',
-      en: 'Live at https://dental.ryukamilabs.com/',
-    },
-    stack: ['SvelteKit / Vite', 'Tailwind CSS', 'n8n Webhook', 'Cloudflare CDN'],
-    details: {
-      es: [
-        'Arquitectura liviana servida en contenedor Docker endurecido detrás de Traefik v3 y TLS Origin CA.',
-        'Pensada como plantilla base comercial (Ryukami Dental Suite) adaptable en horas a clínicas locales.',
-      ],
-      en: [
-        'Lightweight container deployed behind Traefik v3 and Cloudflare Origin CA TLS.',
-        'Built as the reference commercial template (Ryukami Dental Suite) ready to onboard local clinics quickly.',
-      ],
-    },
-    liveUrl: 'https://dental.ryukamilabs.com/',
-    repoUrl: 'https://github.com/Alecwce/automatizacion-whatsapp-odontologia',
+    status: 'demo',
+    liveUrl: url('dental'),
+    repoUrl: repo('automatizacion-whatsapp-odontologia'),
+    summary: l(
+      'Agenda y simulador de presupuesto para odontología.',
+      'Scheduling and treatment estimates for dentists.',
+    ),
+    stack: ['SvelteKit', 'Tailwind CSS', 'n8n'],
+    brief: l(
+      'La reserva toma en cuenta el tiempo de consulta. Un webhook de n8n permite conectar el seguimiento de citas por WhatsApp.',
+      'Booking takes appointment length into account. An n8n webhook connects to WhatsApp follow-ups.',
+    ),
   },
   {
-    id: 'vault-rag-pokedex',
-    category: 'systems',
-    name: 'Vault Pokédex & Mente RAG',
-    year: '2026',
-    status: { es: 'Producción interna', en: 'Internal production' },
-    summary: {
-      es: 'Motor de conocimiento híbrido en proceso (SQLite FTS5 BM25 + vectores 128-D RRF) que indexa más de 350 notas Obsidian y genera briefs compactos para ahorrar tokens en agentes IA.',
-      en: 'In-process hybrid RAG engine (SQLite FTS5 BM25 + 128-D RRF vectors) indexing 350+ Obsidian notes and generating compact context briefs for AI coding agents.',
-    },
-    metric: {
-      es: '<5 MB RAM · Sincronización incremental por mtime',
-      en: '<5 MB RAM · Incremental mtime indexing',
-    },
-    stack: ['SQLite FTS5', 'Rust', 'Caddy', 'Obsidian', 'MCP'],
-    details: {
-      es: [
-        'Expone consultas por CLI, API REST (/api/vault/search) y servidor MCP local (ryukami-vault).',
-        'Catálogo visual Scorch publicado estáticamente con búsqueda instantánea sin backend pesado.',
-      ],
-      en: [
-        'Exposes queries over CLI, REST API (/api/vault/search) and a local MCP server (ryukami-vault).',
-        'Static visual knowledge catalog served cleanly over Caddy without heavy runtime databases.',
-      ],
-    },
+    name: 'BRUJAS Resto Bar',
+    status: 'client',
+    liveUrl: 'https://brujasrestobar.com/',
+    summary: l(
+      'Sitio comercial en producción para un resto bar.',
+      'Production website for a restaurant and bar.',
+    ),
+    stack: ['Web', 'HTTPS'],
+    brief: l(
+      'Sitio público del cliente con información del local, carta y eventos. El enlace abre la web en producción.',
+      'The client’s public site presents the venue, menu and events. The link opens the production website.',
+    ),
   },
   {
-    id: 'b2b-whatsapp-engine',
-    category: 'systems',
+    name: academy.course,
+    status: 'demo',
+    liveUrl: academy.url,
+    summary: l(
+      'Curso de mise para gestionar entornos de desarrollo.',
+      'A course on using mise to manage development environments.',
+    ),
+    stack: ['mise', 'CLI'],
+    brief: l(
+      'Recurso de Ryukami Academy sobre la gestión de herramientas y versiones por proyecto desde la terminal.',
+      'A Ryukami Academy resource on managing tools and versions per project from the terminal.',
+    ),
+  },
+  {
+    name: 'Ryukami Tahoe Launcher',
+    status: 'private',
+    summary: l(
+      'Pantalla de inicio Android con búsqueda local.',
+      'Android home screen with on-device search.',
+    ),
+    stack: ['Kotlin 2.4', 'Jetpack Compose', 'Rust JNI'],
+    brief: l(
+      'El motor ARM64 de Rust se comunica por JNI con la interfaz de Compose. Combina BM25 y trigramas para buscar sin conexión. El APK de lanzamiento pesa ~5.7 MB.',
+      'An ARM64 Rust engine connects to Compose through JNI. It combines BM25 and trigrams for offline search. The release APK is ~5.7 MB.',
+    ),
+  },
+  {
+    name: 'Vault RAG & Mente Digital',
+    status: 'private',
+    summary: l(
+      'Búsqueda híbrida en una biblioteca personal de notas.',
+      'Hybrid retrieval across a personal note library.',
+    ),
+    stack: ['SQLite FTS5', 'RRF', 'MCP'],
+    brief: l(
+      'Combina texto completo y vectores de 128 dimensiones mediante RRF. El servidor MCP permite consultar 392 notas indexadas con menos de 5 MB de memoria adicional.',
+      'RRF combines full-text matches with 128-D vectors. The MCP server exposes 392 indexed notes with less than 5 MB of memory overhead.',
+    ),
+  },
+  {
     name: 'Motor B2B WhatsApp + n8n Pro',
-    year: '2026',
-    status: { es: 'Stack activo 24/7', en: '24/7 active stack' },
-    summary: {
-      es: 'Infraestructura comercial autohospedada con Evolution API, n8n, PostgreSQL 17 (pgvector) y Redis para atención automatizada, recordatorios de citas y captura de leads sin costos por mensaje de terceros.',
-      en: 'Self-hosted commercial automation stack combining Evolution API, n8n, PostgreSQL 17 (pgvector) and Redis for 24/7 customer triage and booking workflows.',
-    },
-    metric: {
-      es: 'PostgreSQL 17 pgvector + Redis 7 + Docker aislado',
-      en: 'PostgreSQL 17 pgvector + Redis 7 + isolated Docker',
-    },
-    stack: ['n8n', 'Evolution API', 'PostgreSQL 17', 'Redis', 'Docker'],
-    details: {
-      es: [
-        'Orquestado con Dokploy Pro y túneles privados sobre WireGuard/Tailscale.',
-        'Webhooks segregados para operar con clínicas, restaurantes y tiendas sin exponer paneles administrativos.',
-      ],
-      en: [
-        'Managed via Dokploy Pro with Tailscale/WireGuard private admin tunnels.',
-        'Segregated public webhook paths keeping admin dashboards locked behind Zero-Trust Access.',
-      ],
-    },
+    status: 'private',
+    summary: l(
+      'Flujos autohospedados de atención y recordatorios.',
+      'Self-hosted support and reminder workflows.',
+    ),
+    stack: ['Evolution API', 'n8n', 'PostgreSQL 17', 'Redis'],
+    brief: l(
+      'Evolution API conecta WhatsApp a flujos de n8n. La instalación propia integra PostgreSQL 17 con pgvector y Redis para gestionar contexto y automatizaciones.',
+      'Evolution API connects WhatsApp to n8n workflows. The self-hosted setup uses PostgreSQL 17 with pgvector and Redis for context and automation.',
+    ),
   },
   {
-    id: 'ryukami-tahoe-launcher',
-    category: 'mobile',
-    name: 'Ryukami Tahoe Launcher v2.1',
-    year: '2026',
-    status: { es: 'Release v2.1.0', en: 'Release v2.1.0' },
-    summary: {
-      es: 'Launcher nativo Android (CATEGORY_HOME) en Kotlin 2.4, Jetpack Compose, Haze 2.1 y núcleo Rust ARM64 JNI con integración directa a Ryukami WebOS (LAN/VPS Pro) y captura rápida vía Share Sheet.',
-      en: 'Native Android home launcher (CATEGORY_HOME) built with Kotlin 2.4, Jetpack Compose, Haze 2.1 and a Rust ARM64 JNI core with live Ryukami WebOS integration and Share Sheet quick capture.',
-    },
-    metric: {
-      es: 'APK Release ~5.7 MB · 135 tests JVM + Rust en verde',
-      en: '~5.7 MB Release APK · 135 green JVM + Rust tests',
-    },
-    stack: ['Kotlin 2.4', 'Jetpack Compose', 'Haze 2.1', 'Rust JNI', 'Clean/MVI'],
-    details: {
-      es: [
-        'Telemetría real de WebOS /api/health (versión, RAM, latencia) con ruta inteligente LAN → VPS Pro vía Chrome Custom Tabs.',
-        'Compilación CLI R8 en 3 etapas sin Android Studio, íconos monocromo Android 14 y bloqueo biométrico.',
-      ],
-      en: [
-        'Live WebOS /api/health telemetry (version, RAM, RTT) with smart LAN → VPS Pro launching via Chrome Custom Tabs.',
-        '3-stage CLI R8 release pipeline without Android Studio, Android 14 monochrome icons and biometric app lock.',
-      ],
-    },
-    repoUrl: 'https://github.com/Alecwce/ryukami-tahoe-launcher',
+    name: 'Chopux',
+    status: 'open',
+    repoUrl: repo('chopux'),
+    summary: l(
+      'Gestor de herramientas para agentes de programación.',
+      'Tool manager for coding agents.',
+    ),
+    stack: ['Tauri v2', 'Rust', 'MCP'],
+    brief: l(
+      'Reúne skills, reglas y servidores MCP en una interfaz de escritorio para gestionar la configuración de los agentes.',
+      'A desktop interface brings together skills, rules and MCP servers to manage agent configuration.',
+    ),
   },
   {
-    id: 'ryukami-vertical-suites',
-    category: 'demos',
-    name: 'Suites Comerciales (Gastro · Nightlife · Desk)',
-    year: '2026',
-    status: { es: 'Portafolio de soluciones', en: 'Solution suites' },
-    summary: {
-      es: 'Familia de plantillas y sistemas listos para negocio: carta QR con pedidos WhatsApp/Yape (Ryukami Gastro), vitrina para bares (Brujas Restobar), catálogo e-commerce y Mesa de Ayuda ITIL 4 (Ryukami Desk).',
-      en: 'Modular vertical solutions ready for local businesses: QR menu with WhatsApp/Yape orders (Ryukami Gastro), hospitality showcase, retail commerce and an ITIL 4 service desk (Ryukami Desk).',
-    },
-    metric: {
-      es: '4 líneas verticales · Huancayo / Chupaca & LATAM',
-      en: '4 vertical lines · Huancayo / Chupaca & LATAM',
-    },
-    stack: ['Svelte 5', 'TypeScript', 'PostgreSQL', 'Tailwind 4'],
-    details: {
-      es: [
-        'Ryukami Gastro (lena-polleria): carta móvil rápida y envío de pedido directo por WhatsApp.',
-        'Ryukami Nightlife (brujas-resto-bar): reservas de mesa, carta nocturna y eventos.',
-        'Ryukami Desk (PuntoNet-Desk): tickets TI bajo flujo ITIL 4 preparado para PostgreSQL 17.',
-      ],
-      en: [
-        'Ryukami Gastro (lena-polleria): mobile-first QR menu with structured WhatsApp checkout.',
-        'Ryukami Nightlife (brujas-resto-bar): table bookings, menu showcase and event updates.',
-        'Ryukami Desk (PuntoNet-Desk): ITIL 4 service desk backed by PostgreSQL 17.',
-      ],
-    },
-    repoUrl: 'https://github.com/Alecwce/PuntoNet-Desk',
+    name: 'Ryukami UI',
+    status: 'open',
+    repoUrl: repo('ryukami-ui'),
+    summary: l(
+      'Registro de componentes para desarrolladores y agentes.',
+      'Component registry for developers and agents.',
+    ),
+    stack: ['Astro 7', 'Tailwind 4', 'MCP'],
+    brief: l(
+      'El registro permite consultar componentes de interfaz reutilizables desde la web o mediante MCP.',
+      'The registry makes reusable interface components discoverable through the web or MCP.',
+    ),
+  },
+  {
+    name: 'Obsidian GitFácil',
+    status: 'open',
+    repoUrl: repo('obsidian-git-facil'),
+    summary: l(
+      'Sincronización de notas con Git en móvil y escritorio.',
+      'Git sync for notes on mobile and desktop.',
+    ),
+    stack: ['Obsidian', 'Git'],
+    brief: l(
+      'El plugin usa dos motores para adaptar la sincronización de una bóveda a las capacidades de cada plataforma.',
+      'The plugin uses two engines to adapt vault synchronization to the capabilities of each platform.',
+    ),
+  },
+  {
+    name: 'Ryukami Desk (PuntoNet-Desk)',
+    status: 'open',
+    repoUrl: repo('PuntoNet-Desk'),
+    summary: l('Mesa de ayuda para equipos de soporte TI.', 'Service desk for IT support teams.'),
+    stack: ['ITIL 4', 'PostgreSQL'],
+    brief: l(
+      'Organiza el registro y la asignación de incidencias en tickets y permite seguir cada caso hasta su resolución.',
+      'Organizes incident intake and assignment into tickets and tracks each case through resolution.',
+    ),
   },
 ];
 
-export const DISCIPLINES: DisciplineRow[] = [
+export const seasons = [
   {
-    domain: { es: 'Sistemas & Backend', en: 'Systems & Backend' },
-    tools: 'Rust · Axum 0.8 · Tokio · Python FastAPI · SQLite FTS5 · PostgreSQL 17',
-    standard: {
-      es: 'Binarios livianos (<15 MB RSS), tipado estricto, cero panics y validación OWASP.',
-      en: 'Lean binaries (<15 MB RSS), strict type safety, zero panics and OWASP input validation.',
-    },
+    title: l('Joyas en consolidación', 'Products being refined'),
+    status: l('En consolidación', 'Under refinement'),
+    products: [
+      'WebOS',
+      'Tahoe Launcher',
+      'Gastro',
+      'Dental Suite',
+      'Nightlife',
+      'Ryukami Desk',
+      'Ryukami UI',
+      'Chopux',
+    ],
   },
   {
-    domain: { es: 'Frontend & Mobile', en: 'Frontend & Mobile' },
-    tools: 'Svelte 5 · TypeScript · Tailwind CSS 4 · Vite 8 · Biome · Kotlin Compose',
-    standard: {
-      es: 'Bundles <150 KB, diseño mobile-first sin overflow, contraste WCAG AA y 0 bloat.',
-      en: 'Sub-150 KB bundles, mobile-first layouts, WCAG AA contrast and zero runtime bloat.',
-    },
+    title: l('8 nuevas herramientas IA', '8 new AI tools'),
+    status: l('Roadmap 2027'),
+    products: [
+      'AgentOS',
+      'TokenPilot',
+      'MemoryBox',
+      'AutoNegocio',
+      'BloodKit',
+      'LocalMind',
+      'BrowserWorker',
+      'StudyAI',
+    ],
+    note: l(
+      'AgentOS integrará WebOS y Chopux en un solo entorno.',
+      'AgentOS will integrate WebOS and Chopux into one environment.',
+    ),
   },
   {
-    domain: { es: 'Cloud & Zero-Trust', en: 'Cloud & Zero-Trust' },
-    tools: 'Linux · Docker · Traefik v3 · Dokploy · Cloudflare Origin CA · Tailscale',
-    standard: {
-      es: 'TLS Full (Strict), paneles privados tras Cloudflare Access y puertos administrativos cerrados.',
-      en: 'TLS Full (Strict), private admin panels locked behind Cloudflare Access and closed WAN ports.',
-    },
-  },
-  {
-    domain: { es: 'IA & Automatización', en: 'AI & Automation' },
-    tools: 'n8n · Evolution API · RAG Híbrido BM25+RRF · MCP Servers · Antigravity CLI',
-    standard: {
-      es: 'Flujos con historial persistente, alertas operativas reales y optimización estricta de tokens.',
-      en: 'Persistent workflow automation, real uptime alerts and disciplined token optimization.',
-    },
+    title: l('Suite empresarial', 'Enterprise suite'),
+    status: l('Post-2027'),
+    products: [
+      'Ryukami CRM',
+      'ERP Modular',
+      'POS',
+      'Inventory',
+      'Booking',
+      'Analytics',
+      'Marketing',
+      'Cloud',
+    ],
   },
 ];
+export const domains = [
+  `https://${site.domain}/`,
+  url('gastro'),
+  url('nightlife'),
+  url('dental'),
+  site.statusUrl,
+]
+  .map<{ name: string; href: string | null }>((href) => ({ name: new URL(href).hostname, href }))
+  .concat(
+    ['desk', 'labs', 'ui', 'learn', 'docs', 'chopux'].map((prefix) => ({
+      name: `${prefix}.${site.domain}`,
+      href: null,
+    })),
+  );
+export const disciplines = [
+  [l('Sistemas & Backend', 'Systems & backend'), 'Rust · Axum · Tokio · SQLite · PostgreSQL'],
+  [l('Frontend & Mobile', 'Frontend & mobile'), 'Svelte 5 · TypeScript · Tailwind 4 · Kotlin'],
+  [l('Cloud & Zero-Trust'), 'Linux · Docker · Cloudflare Access'],
+  [l('IA & Automatización', 'AI & automation'), 'n8n · Evolution API · RAG · MCP'],
+] as const;
 
-export const SERVICES: ServiceOffering[] = [
-  {
-    title: {
-      es: 'Web Comercial + Automatización WhatsApp',
-      en: 'Commercial Web + WhatsApp Automation',
-    },
-    outcome: {
-      es: 'Captura clientes en segundos desde Google o redes sociales y atiende citas o pedidos 24/7 por WhatsApp.',
-      en: 'Convert visitors cleanly on mobile and automate bookings or orders 24/7 over WhatsApp.',
-    },
-    deliverables: {
-      es: [
-        'Landing ultrarrápida bajo tu dominio',
-        'Flujo n8n + agenda automática',
-        'HTTPS + analítica sin costo mensual oculto',
-      ],
-      en: [
-        'Fast responsive site on your domain',
-        'n8n + WhatsApp booking workflow',
-        'Strict HTTPS with predictable infrastructure',
-      ],
-    },
-  },
-  {
-    title: {
-      es: 'Sistemas Web & Paneles a Medida',
-      en: 'Custom Web Systems & Dashboards',
-    },
-    outcome: {
-      es: 'Dashboards internos, mesas de ayuda ITIL o catálogos diseñados para trabajar rápido incluso en conexiones 4G.',
-      en: 'Internal tools, ITIL service desks and catalogs engineered to stay fast even over mobile 4G.',
-    },
-    deliverables: {
-      es: [
-        'Backend Rust / FastAPI + PostgreSQL',
-        'Control de acceso y roles',
-        'Exportación limpia y respaldos automáticos',
-      ],
-      en: [
-        'Rust / FastAPI + PostgreSQL backend',
-        'Role-based access & audit trail',
-        'Automated backups & clean deployment',
-      ],
-    },
-  },
-  {
-    title: {
-      es: 'Despliegue Self-Hosted & Blindaje Cloud',
-      en: 'Self-Hosted Cloud & Zero-Trust Hardening',
-    },
-    outcome: {
-      es: 'Consolida tus aplicaciones en un VPS propio sin pagar SaaS caros, con monitoreo y túneles privados.',
-      en: 'Consolidate apps onto your own Linux VPS with Zero-Trust access, strict TLS and 24/7 monitoring.',
-    },
-    deliverables: {
-      es: [
-        'Docker + Traefik + Cloudflare Full (Strict)',
-        'Red privada WireGuard / Tailscale',
-        'Alertas de caída y uso real en vivo',
-      ],
-      en: [
-        'Docker + Traefik + Cloudflare Full (Strict)',
-        'WireGuard / Tailscale private mesh',
-        'Live uptime probes & Telegram alerts',
-      ],
-    },
-  },
+export const sectors = {
+  restaurant: l('Restaurante', 'Restaurant'),
+  clinic: l('Clínica / Consultorio', 'Clinic / Practice'),
+  bar: l('Bar / Eventos', 'Bar / Events'),
+  store: l('Comercio / Tienda', 'Retail / Store'),
+  tech: l('Equipo técnico / Startup', 'Tech team / Startup'),
+  other: l('Otro', 'Other'),
+};
+export type Sector = keyof typeof sectors;
+export const features = [
+  l('Pedidos o citas por WhatsApp', 'WhatsApp checkout or booking'),
+  l('Automatización IA', 'AI automation'),
+  l('Panel admin', 'Admin dashboard'),
+  l('Bilingüe ES/EN', 'Bilingual ES/EN'),
+  l('Dominio y hosting', 'Domain and hosting'),
+];
+export const timelines = [
+  l('Lo antes posible', 'As soon as possible'),
+  l('1–2 meses', '1–2 months'),
+  l('Flexible / Explorando', 'Flexible / Exploring'),
+];
+export const budgets = [
+  l('Sin definir aún', 'Undecided'),
+  l('S/450–S/1,000'),
+  l('S/1,000–S/2,500'),
+  l('S/2,500+'),
 ];
