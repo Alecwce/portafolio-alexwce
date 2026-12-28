@@ -64,9 +64,9 @@ let season = $derived(seasons[index]);
       <a href={academy.url} target="_blank" rel="noreferrer">
         mise-curso <ArrowUpRight size={16} /><span class="mono live">LIVE</span>
       </a>
-      <div class="flex items-center gap-3">
-        {academy.next}<span class="mono muted">{t('prep')}</span>
-      </div>
+      <a href={academy.bloodUrl} target="_blank" rel="noreferrer">
+        {academy.next} <ArrowUpRight size={16} /><span class="mono live">LIVE</span>
+      </a>
     </div>
   </div>
 </section>

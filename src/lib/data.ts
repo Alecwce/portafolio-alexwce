@@ -96,6 +96,8 @@ export const academy = {
   course: 'Mise Curso (Ryukami Academy)',
   url: 'https://mise-curso.pages.dev/',
   next: 'Blood desde Cero ES',
+  bloodUrl: 'https://ryukami-blood-es.pages.dev/',
+  bloodRepo: 'https://github.com/Alecwce/ryukami-blood-es',
 };
 export const slides = [
   { id: 'gastro', title: l('Gastro'), icon: Utensils, liveUrl: url('gastro') },
@@ -123,7 +125,7 @@ export type Filter = (typeof filters)[number];
 type Access =
   | { status: 'demo' | 'client'; liveUrl: string; repoUrl?: string }
   | { status: 'private'; liveUrl?: never; repoUrl?: never }
-  | { status: 'open'; repoUrl: string; liveUrl?: never };
+  | { status: 'open'; repoUrl: string; liveUrl?: string };
 export type Project = Access & {
   name: string;
   summary: Localized;
@@ -300,6 +302,21 @@ export const projects: Project[] = [
     ),
   },
   {
+    name: 'Blood desde Cero ES',
+    status: 'open',
+    liveUrl: 'https://ryukami-blood-es.pages.dev/',
+    repoUrl: repo('ryukami-blood-es'),
+    summary: l(
+      '15 clases en español + Playground WebAssembly real (75 KB) de Blood 0.0.25.',
+      '15 Spanish lessons + real 75 KB WebAssembly playground for Blood 0.0.25.',
+    ),
+    stack: ['Blood 0.0.25', 'WASM', 'Astro 7', 'Svelte 5'],
+    brief: l(
+      'Curso comunitario independiente en español comparado con Rust 1.100.1. Incluye pruebas nativas verificadas con Clang 18, búsqueda offline con Pagefind y ejecución real de Blood compilado a wasm32 en el navegador.',
+      'Independent community course in Spanish compared with Rust 1.100.1. Includes native tests verified with Clang 18, offline Pagefind search, and real Blood compiled to wasm32 running in the browser.',
+    ),
+  },
+  {
     name: 'Ryukami Desk (PuntoNet-Desk)',
     status: 'open',
     repoUrl: repo('PuntoNet-Desk'),
@@ -368,6 +385,7 @@ export const domains = [
   site.statusUrl,
 ]
   .map<{ name: string; href: string | null }>((href) => ({ name: new URL(href).hostname, href }))
+  .concat([{ name: `blood.${site.domain}`, href: 'https://ryukami-blood-es.pages.dev/' }])
   .concat(
     ['desk', 'labs', 'ui', 'learn', 'docs', 'chopux'].map((prefix) => ({
       name: `${prefix}.${site.domain}`,

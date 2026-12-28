@@ -52,7 +52,7 @@ async function inspect(item: Project) {
   <div class="flex flex-wrap gap-x-5 gap-y-1 items-center">
     {#if item.liveUrl}
       <a class="link" href={item.liveUrl} target="_blank" rel="noreferrer">
-        {t(item.status === 'client' ? 'openSite' : 'openDemo')}<ArrowUpRight size={15} />
+        {t(item.status === 'client' || item.status === 'open' ? 'openSite' : 'openDemo')}<ArrowUpRight size={15} />
       </a>
     {/if}
     {#if item.repoUrl}
